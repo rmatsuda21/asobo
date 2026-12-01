@@ -136,7 +136,7 @@ describe('mochi flick', () => {
 		expect(next.wins).toEqual([1, 0]);
 		expect(next.round).toBe(1);
 		expect(next.pieces).toEqual(flick.setup().pieces);
-		// The player who did not just flick starts the new round.
+		// The player who lost the round starts the new one.
 		expect(next.turn).toBe(1);
 		expect(flick.result(next)).toBeNull();
 	});
@@ -145,6 +145,8 @@ describe('mochi flick', () => {
 		const state = stateWith([piece(0, 0, 80, 0), piece(1, 1, -50, 0)]);
 		const next = flick.applyMove(state, 0, { piece: 0, dx: 6, dy: 0 });
 		expect(next.wins).toEqual([0, 1]);
+		// They lost the round, so they start the next one; the winner doesn't go again.
+		expect(next.turn).toBe(0);
 	});
 
 	it('gives nobody the round if both players run out on the same flick', () => {
@@ -161,6 +163,7 @@ describe('mochi flick', () => {
 		expect(next.pieces.every((p) => !p.out)).toBe(true);
 		expect(next.wins).toEqual([0, 0]);
 		expect(next.round).toBe(1);
+		expect(next.turn).toBe(1);
 	});
 
 	it('ends the match at two rounds and leaves the tray as it finished', () => {

@@ -259,7 +259,10 @@ export const flick: Game<FlickState, FlickMove> = {
 			// The match is over; leave the tray as it finished.
 			return { pieces, turn: null, wins, round: state.round };
 		}
-		return { pieces: layout(), turn: other(seat), wins, round: state.round + 1 };
+		// Whoever lost the round starts the next one, even if they lost it by
+		// flicking their own last mochi off. If nobody took it, the turn passes on.
+		const next: Seat = left[0] > 0 ? 1 : left[1] > 0 ? 0 : other(seat);
+		return { pieces: layout(), turn: next, wins, round: state.round + 1 };
 	},
 
 	result(state): Result | null {
