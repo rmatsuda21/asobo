@@ -93,6 +93,11 @@ export const sound = {
 	fall(at = 0) {
 		boop({ from: 760, to: 170, at, length: 0.34, volume: 0.3 });
 	},
+	/** A seed drops into a pit: a tiny tap that climbs the scale as the seeds go round. */
+	seed(at = 0, step = 0) {
+		const note = SCALE[step % SCALE.length]!;
+		boop({ from: note, to: note * 0.8, at, length: 0.07, volume: 0.24 });
+	},
 	/** A line is drawn: a short, light tick. */
 	tick() {
 		boop({ from: 940, to: 700, length: 0.07, volume: 0.3 });

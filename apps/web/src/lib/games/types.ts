@@ -31,6 +31,14 @@ export interface TableProps<State, Move> {
 	onplay: (move: Move) => void;
 }
 
+/** How to announce a bonus turn: on a shared device, to the player who earned it, and to their friend. */
+export interface BonusMessages {
+	/** Has a {name} placeholder for the player. */
+	anyone: MessageKey;
+	you: MessageKey;
+	friend: MessageKey;
+}
+
 /**
  * Everything the app needs to offer a game: its rules, its board, and a few
  * hooks. The local and online screens are written once against this.
@@ -42,9 +50,10 @@ export interface GameUI<State, Move> {
 	Table: Component<TableProps<State, Move>>;
 	/**
 	 * What it means when a player moves twice in a row. In some games the other
-	 * player had no move and passed; in others the mover earned a bonus turn.
+	 * player had no move and passed; in others the mover earned a bonus turn,
+	 * and the game says how to announce it.
 	 */
-	repeatTurn: 'pass' | 'bonus';
+	repeatTurn: 'pass' | BonusMessages;
 	/** Checks a state loaded from storage, returning null if it isn't a valid one. */
 	restore(saved: unknown): State | null;
 	/** Plays the sounds for a move, timed to the board's animation. */

@@ -45,6 +45,30 @@
 		<i class="stone cocoa" style:left="52%" style:top="58%"></i>
 		<i class="stone cream" style:left="34%" style:top="16%"></i>
 	</div>
+{:else if id === 'mancala'}
+	<!-- Mancala: two rows of pits between two stores, with a few seeds. -->
+	<div class="thumb mancala" aria-hidden="true">
+		<svg viewBox="0 0 100 100">
+			<g class="hollow">
+				<rect x="9" y="24" width="16" height="52" rx="8" />
+				<rect x="75" y="24" width="16" height="52" rx="8" />
+				{#each [31, 53] as x (x)}
+					<rect {x} y="24" width="16" height="24" rx="8" />
+					<rect {x} y="52" width="16" height="24" rx="8" />
+				{/each}
+			</g>
+			<circle class="s0" cx="39" cy="33" r="4" />
+			<circle class="s1" cx="39" cy="41" r="4" />
+			<circle class="s2" cx="61" cy="36" r="4" />
+			<circle class="s1" cx="39" cy="64" r="4" />
+			<circle class="s0" cx="61" cy="60" r="4" />
+			<circle class="s2" cx="61" cy="68" r="4" />
+			<circle class="s0" cx="83" cy="42" r="4" />
+			<circle class="s2" cx="83" cy="50" r="4" />
+			<circle class="s1" cx="83" cy="58" r="4" />
+			<circle class="s1" cx="17" cy="50" r="4" />
+		</svg>
+	</div>
 {/if}
 
 <style>
@@ -94,6 +118,33 @@
 	.flick .stone {
 		position: absolute;
 		inline-size: 28%;
+	}
+
+	.mancala {
+		display: block;
+		border-radius: 0.75rem;
+		background: var(--felt);
+		box-shadow: inset 0 -3px 0 var(--felt-shade);
+	}
+
+	.mancala svg {
+		display: block;
+	}
+
+	.mancala .hollow {
+		fill: var(--felt-shade);
+	}
+
+	.mancala .s0 {
+		fill: var(--accent);
+	}
+
+	.mancala .s1 {
+		fill: var(--cream);
+	}
+
+	.mancala .s2 {
+		fill: #f3cf7a;
 	}
 
 	.dots {

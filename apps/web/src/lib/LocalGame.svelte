@@ -54,7 +54,9 @@
 		}
 		if (turn === null) return '';
 		if (passed !== null) return fill(i18n.t.passed, { name: names[passed], other: names[turn] });
-		if (bonus !== null) return fill(i18n.t.goesAgain, { name: names[bonus] });
+		if (bonus !== null && ui.repeatTurn !== 'pass') {
+			return fill(i18n.t[ui.repeatTurn.anyone], { name: names[bonus] });
+		}
 		return fill(i18n.t.turnOf, { name: names[turn] });
 	});
 
@@ -73,7 +75,7 @@
 		// The same player moving again is either a pass by the other side or a bonus turn.
 		const again = nextTurn === seat;
 		passed = again && ui.repeatTurn === 'pass' ? (seat === 0 ? 1 : 0) : null;
-		bonus = again && ui.repeatTurn === 'bonus' ? seat : null;
+		bonus = again && ui.repeatTurn !== 'pass' ? seat : null;
 		confirmingReset = false;
 		last = move_;
 		game = next;

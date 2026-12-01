@@ -26,7 +26,7 @@
 			// The same player moving again is either a pass by the other side or a bonus turn.
 			const again = turn === move.by;
 			passed = again && ui.repeatTurn === 'pass' ? (move.by === 0 ? 1 : 0) : null;
-			bonus = again && ui.repeatTurn === 'bonus' ? move.by : null;
+			bonus = again && ui.repeatTurn !== 'pass' ? move.by : null;
 			last = move;
 			ui.sounds(move, now.state, { finished: turn === null, passed: passed !== null });
 		});
@@ -91,7 +91,9 @@
 		if (seat === null) return i18n.t.watching;
 		if (friendJoined && !friendHere) return i18n.t.friendAway;
 		if (passed !== null) return passed === seat ? i18n.t.youPassed : i18n.t.friendPassed;
-		if (bonus !== null) return bonus === seat ? i18n.t.youGoAgain : i18n.t.friendGoesAgain;
+		if (bonus !== null && ui.repeatTurn !== 'pass') {
+			return i18n.t[bonus === seat ? ui.repeatTurn.you : ui.repeatTurn.friend];
+		}
 		return turn === seat ? i18n.t.yourTurn : i18n.t.friendsTurn;
 	});
 
