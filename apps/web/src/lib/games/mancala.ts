@@ -26,6 +26,7 @@ export const mancalaUI: GameUI<MancalaState, MancalaMove> = {
 	name: 'mancala',
 	blurb: 'mancalaBlurb',
 	Table: MancalaTable,
+	howTo: ['mancalaHow1', 'mancalaHow2', 'mancalaHow3', 'mancalaHow4'],
 	// Ending in your own store earns another go; nobody ever has to pass.
 	repeatTurn: { anyone: 'storeAgain', you: 'youStoreAgain', friend: 'friendStoreAgain' },
 

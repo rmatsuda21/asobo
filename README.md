@@ -13,8 +13,8 @@ Asobo is a mobile-first web app. It has Reversi, Four in a Row, Dots and Boxes, 
 ## Adding a game
 
 1. **Rules:** add a file to `packages/games/src` that implements the `Game` contract, with tests, and list it in `games` in `packages/games/src/index.ts`. The room server can referee it straight away.
-2. **Board:** add a board component to `apps/web/src/lib` that takes `TableProps`, and a small file in `apps/web/src/lib/games` describing the game to the app (its board, its sounds, and how to check a saved state).
-3. **Listing:** add it to `apps/web/src/lib/games/registry.ts`, give it a picture in `GameThumb.svelte`, and add its name and blurb to `i18n.svelte.ts`.
+2. **Board:** add a board component to `apps/web/src/lib` that takes `TableProps`, and a small file in `apps/web/src/lib/games` describing the game to the app (its board, its sounds, its how-to-play captions, and how to check a saved state).
+3. **Listing:** add it to `apps/web/src/lib/games/registry.ts`, give it a picture in `GameThumb.svelte` and one per how-to-play step in `HowToArt.svelte`, and add its name and blurb to `i18n.svelte.ts`.
 
 The local and online screens, rooms, reconnecting, rematches and the home screen need no changes.
 

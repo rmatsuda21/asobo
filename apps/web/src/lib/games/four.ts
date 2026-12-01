@@ -15,6 +15,7 @@ export const fourUI: GameUI<FourState, FourMove> = {
 	name: 'four',
 	blurb: 'fourBlurb',
 	Table: FourTable,
+	howTo: ['fourHow1', 'fourHow2', 'fourHow3'],
 	repeatTurn: 'pass',
 
 	restore(saved) {

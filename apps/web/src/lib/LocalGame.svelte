@@ -4,6 +4,7 @@
 	import type { GameId, Seat } from '@asobo/games';
 	import type { GameUI, LastMove } from './games/types.ts';
 	import { buzz } from './haptics.ts';
+	import HowToPlay from './HowToPlay.svelte';
 	import { fill, i18n } from './i18n.svelte.ts';
 	import { newRoomCode } from './room.svelte.ts';
 	import SoundButton from './SoundButton.svelte';
@@ -105,7 +106,10 @@
 	<div class="title">
 		<a class="back" href="/"><span aria-hidden="true">‹</span> {i18n.t.allGames}</a>
 		<h1>{i18n.t[ui.name]}</h1>
-		<SoundButton />
+		<div class="tools">
+			<HowToPlay {id} {ui} />
+			<SoundButton />
+		</div>
 	</div>
 
 	<ui.Table

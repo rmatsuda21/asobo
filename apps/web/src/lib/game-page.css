@@ -24,6 +24,11 @@
 	text-decoration: none;
 }
 
+.game-page .tools {
+	display: flex;
+	gap: 0.5rem;
+}
+
 .game-page h1 {
 	font-size: 1.75rem;
 }

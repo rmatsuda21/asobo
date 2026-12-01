@@ -38,6 +38,7 @@ export const reversiUI: GameUI<ReversiState, ReversiMove> = {
 	name: 'reversi',
 	blurb: 'reversiBlurb',
 	Table: ReversiTable,
+	howTo: ['reversiHow1', 'reversiHow2', 'reversiHow3'],
 	repeatTurn: 'pass',
 
 	restore(saved) {

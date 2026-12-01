@@ -3,6 +3,7 @@
 	import type { GameId, Seat } from '@asobo/games';
 	import type { GameUI, LastMove } from './games/types.ts';
 	import { buzz } from './haptics.ts';
+	import HowToPlay from './HowToPlay.svelte';
 	import { i18n } from './i18n.svelte.ts';
 	import { network } from './network.svelte.ts';
 	import { RoomConnection } from './room.svelte.ts';
@@ -123,7 +124,10 @@
 	<div class="title">
 		<a class="back" href="/play/{id}"><span aria-hidden="true">‹</span> {i18n.t[ui.name]}</a>
 		<h1>{i18n.t.onlineGame}</h1>
-		<SoundButton />
+		<div class="tools">
+			<HowToPlay {id} {ui} />
+			<SoundButton />
+		</div>
 	</div>
 
 	{#if snapshot && seat !== null && !friendJoined}

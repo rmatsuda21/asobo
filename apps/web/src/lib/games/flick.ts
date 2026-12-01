@@ -25,6 +25,7 @@ export const flickUI: GameUI<FlickState, FlickMove> = {
 	name: 'flick',
 	blurb: 'flickBlurb',
 	Table: FlickTable,
+	howTo: ['flickHow1', 'flickHow2', 'flickHow3'],
 	// Turns always alternate, so this never comes up.
 	repeatTurn: 'pass',
 

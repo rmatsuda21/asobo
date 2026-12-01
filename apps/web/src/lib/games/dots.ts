@@ -19,6 +19,7 @@ export const dotsUI: GameUI<DotsState, DotsMove> = {
 	name: 'dots',
 	blurb: 'dotsBlurb',
 	Table: DotsTable,
+	howTo: ['dotsHow1', 'dotsHow2', 'dotsHow3'],
 	// Closing a box earns another go; nobody ever has to pass.
 	repeatTurn: { anyone: 'goesAgain', you: 'youGoAgain', friend: 'friendGoesAgain' },
 

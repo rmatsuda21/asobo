@@ -48,6 +48,8 @@ export interface GameUI<State, Move> {
 	name: MessageKey;
 	blurb: MessageKey;
 	Table: Component<TableProps<State, Move>>;
+	/** The how-to-play guide: one caption per step, each with a picture in HowToArt. */
+	howTo: readonly MessageKey[];
 	/**
 	 * What it means when a player moves twice in a row. In some games the other
 	 * player had no move and passed; in others the mover earned a bonus turn,
