@@ -9,7 +9,7 @@
 
 	const scene = $derived(`${id}-${step}`);
 
-	type Colour = 'cocoa' | 'cream';
+	type Colour = 'cocoa' | 'cream' | 'pink';
 
 	/** The little Mancala board: four pits a side keeps it readable at this size. */
 	const PIT_X = [36, 52, 68, 84];
@@ -24,6 +24,9 @@
 			<circle cx="25" cy="11" r="9" class="blush" />
 			{#if happy}
 				<path d="M-21 0L-14 -8L-7 0M7 0L14 -8L21 0M-6 7Q0 15 6 7" class="smile" />
+			{:else if colour === 'pink'}
+				<!-- Nobody's mochi is always dozing. -->
+				<path d="M-21 -5Q-14 3 -7 -5M7 -5Q14 3 21 -5" class="smile" />
 			{:else}
 				<circle cx="-14" cy="-4" r="7" class="eye" />
 				<circle cx="14" cy="-4" r="7" class="eye" />
@@ -259,6 +262,38 @@
 			{@render seed(108, 21 + row * 6, row + 2)}
 		{/each}
 		<g class="bob">{@render mochi(60, 36, 11, 'cocoa', true)}</g>
+	{:else if scene === 'majority-0'}
+		<!-- A cocoa mochi lands on an empty square beside the one that is nobody's. -->
+		{#each [6, 27, 48] as y (y)}
+			{#each [30, 51, 72] as x (x)}
+				<rect {x} {y} width="18" height="18" rx="4" class="hollow" />
+			{/each}
+		{/each}
+		{@render mochi(60, 36, 7.5, 'pink')}
+		{@render mochi(39, 15, 7.5, 'cream')}
+		{@render mochi(81, 57, 7.5, 'cocoa')}
+		<rect x="72" y="6" width="18" height="18" rx="4" class="ring pulse" />
+		<g class="move" style:--from="0 -22px">{@render mochi(81, 15, 7.5, 'cocoa')}</g>
+	{:else if scene === 'majority-1'}
+		<!-- The last square of a row fills: three cocoa against two cream, so cocoa circles it. -->
+		{#each [9, 31, 53, 75, 97] as x (x)}
+			<rect {x} y="27" width="18" height="18" rx="4" class="hollow" />
+		{/each}
+		{@render mochi(18, 36, 7.5, 'cocoa')}
+		{@render mochi(40, 36, 7.5, 'cream')}
+		{@render mochi(62, 36, 7.5, 'cocoa')}
+		{@render mochi(84, 36, 7.5, 'cream')}
+		<g class="move" style:--from="0 -30px">{@render mochi(106, 36, 7.5, 'cocoa')}</g>
+		<rect x="5" y="23" width="114" height="26" rx="13" class="loop late" />
+		<g class="late">{@render sparkle(104, 13, 0.9)}</g>
+	{:else if scene === 'majority-2'}
+		<!-- Four circled lines, and a very pleased cocoa mochi. -->
+		{#each [12, 26, 40, 54] as y (y)}
+			<rect x="16" {y} width="42" height="7" rx="3.5" class="loop" />
+		{/each}
+		<g class="bob">{@render mochi(86, 38, 13, 'cocoa', true)}</g>
+		{@render sparkle(104, 16, 1)}
+		{@render sparkle(68, 14, 0.7)}
 	{/if}
 </svg>
 
@@ -293,6 +328,14 @@
 
 	.blush {
 		fill: var(--blush);
+	}
+
+	.pink .body {
+		fill: var(--accent);
+	}
+
+	.pink .smile {
+		stroke: var(--accent-ink);
 	}
 
 	.cocoa .eye {
@@ -396,6 +439,13 @@
 
 	.dot {
 		fill: var(--cocoa);
+	}
+
+	/* Drawn around a line that has been claimed. */
+	.loop {
+		fill: none;
+		stroke: var(--cocoa);
+		stroke-width: 2.2;
 	}
 
 	.claimed {

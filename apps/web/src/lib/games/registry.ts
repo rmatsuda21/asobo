@@ -2,6 +2,7 @@ import type { GameId } from '@asobo/games';
 import { dotsUI } from './dots.ts';
 import { flickUI } from './flick.ts';
 import { fourUI } from './four.ts';
+import { majorityUI } from './majority.ts';
 import { mancalaUI } from './mancala.ts';
 import { reversiUI } from './reversi.ts';
 import type { GameUI } from './types.ts';
@@ -16,7 +17,8 @@ export const registry: Record<GameId, GameUI<any, any>> = {
 	four: fourUI,
 	dots: dotsUI,
 	flick: flickUI,
-	mancala: mancalaUI
+	mancala: mancalaUI,
+	majority: majorityUI
 };
 
 export const gameIds = Object.keys(registry) as GameId[];

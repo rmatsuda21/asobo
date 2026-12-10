@@ -4,10 +4,11 @@
 	/** A tiny picture of each game's board for the home screen. */
 	let { id }: { id: GameId } = $props();
 
-	// x = cocoa, o = cream, . = empty.
+	// x = cocoa, o = cream, n = nobody's, . = empty.
 	const pictures: Partial<Record<GameId, { columns: number; cells: string }>> = {
 		reversi: { columns: 4, cells: '.....ox..xxx....' },
-		four: { columns: 4, cells: '......x..xo.xoxo' }
+		four: { columns: 4, cells: '......x..xo.xoxo' },
+		majority: { columns: 3, cells: 'xxoonx.ox' }
 	};
 	const picture = $derived(pictures[id]);
 </script>
@@ -16,7 +17,9 @@
 	<div class="thumb {id}" style:--columns={picture.columns} aria-hidden="true">
 		{#each picture.cells as cell, i (i)}
 			<span class="cell">
-				{#if cell !== '.'}<i class="stone {cell === 'x' ? 'cocoa' : 'cream'}"></i>{/if}
+				{#if cell !== '.'}
+					<i class="stone {cell === 'x' ? 'cocoa' : cell === 'o' ? 'cream' : 'neutral'}"></i>
+				{/if}
 			</span>
 		{/each}
 	</div>
