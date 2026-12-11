@@ -33,7 +33,7 @@ Requires Node 24 and pnpm (`corepack enable pnpm`).
 
 ```bash
 pnpm install
-pnpm dev        # app with hot reload at http://localhost:5173
+pnpm dev        # app with hot reload at http://localhost:5180
 pnpm preview    # the Worker at http://localhost:8787; run it alongside `pnpm dev` for online play
 pnpm check      # type-check everything
 pnpm test       # run the tests

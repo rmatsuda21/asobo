@@ -4,6 +4,10 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
 	server: {
+		// A port of its own, so the app is always at the same address. If something
+		// else has taken it, starting fails instead of quietly moving to another port.
+		port: 5180,
+		strictPort: true,
 		// Online play talks to the Worker; run `pnpm preview` alongside `pnpm dev`.
 		proxy: { '/api': { target: 'http://localhost:8787', ws: true } }
 	},
