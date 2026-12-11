@@ -1,5 +1,5 @@
 /// <reference lib="webworker" />
-import { version } from '$app/env';
+import { dev, version } from '$app/env';
 import { assets, immutable } from '$app/manifest';
 
 /**
@@ -74,6 +74,9 @@ sw.addEventListener('fetch', (event) => {
 	if (url.origin !== sw.location.origin || url.pathname.startsWith('/api/')) return;
 
 	if (request.mode === 'navigate') {
+		// The dev server's page finds its scripts by relative path, so the copy saved
+		// from the home page breaks on any deeper address. Let the dev server answer.
+		if (dev) return;
 		event.respondWith(
 			(async () => (await caches.match(SHELL, { cacheName: APP_CACHE })) ?? fetch(request))()
 		);
