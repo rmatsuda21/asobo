@@ -29,6 +29,7 @@ export * from './dots';
 export * from './flick';
 export * from './mancala';
 export * from './majority';
+export * from './three';
 
 import { dots } from './dots';
 import { flick } from './flick';
@@ -36,9 +37,10 @@ import { four } from './four';
 import { majority } from './majority';
 import { mancala } from './mancala';
 import { reversi } from './reversi';
+import { three } from './three';
 
 /** Every game, by id. The room server referees any of these without knowing its rules. */
-export const games = { reversi, four, dots, flick, mancala, majority } as const;
+export const games = { reversi, four, dots, flick, mancala, majority, three } as const;
 export type GameId = keyof typeof games;
 
 export function isGameId(id: string): id is GameId {

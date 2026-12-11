@@ -53,6 +53,15 @@
 		{/each}
 	{/snippet}
 
+	<!-- A three-by-three block of squares. -->
+	{#snippet nine()}
+		{#each [6, 27, 48] as y (y)}
+			{#each [30, 51, 72] as x (x)}
+				<rect {x} {y} width="18" height="18" rx="4" class="hollow" />
+			{/each}
+		{/each}
+	{/snippet}
+
 	<!-- The holes of a Four in a Row frame. -->
 	{#snippet holes(xs: number[], ys: number[], r: number)}
 		{#each ys as cy (cy)}
@@ -264,11 +273,7 @@
 		<g class="bob">{@render mochi(60, 36, 11, 'cocoa', true)}</g>
 	{:else if scene === 'majority-0'}
 		<!-- A cocoa mochi lands on an empty square beside the one that is nobody's. -->
-		{#each [6, 27, 48] as y (y)}
-			{#each [30, 51, 72] as x (x)}
-				<rect {x} {y} width="18" height="18" rx="4" class="hollow" />
-			{/each}
-		{/each}
+		{@render nine()}
 		{@render mochi(60, 36, 7.5, 'pink')}
 		{@render mochi(39, 15, 7.5, 'cream')}
 		{@render mochi(81, 57, 7.5, 'cocoa')}
@@ -294,6 +299,33 @@
 		<g class="bob">{@render mochi(86, 38, 13, 'cocoa', true)}</g>
 		{@render sparkle(104, 16, 1)}
 		{@render sparkle(68, 14, 0.7)}
+	{:else if scene === 'three-0'}
+		<!-- A third cocoa mochi lands and finishes a diagonal. -->
+		{@render nine()}
+		<path class="winline late" d="M39 57L81 15" />
+		{@render mochi(39, 15, 7.5, 'cream')}
+		{@render mochi(81, 57, 7.5, 'cream')}
+		{@render mochi(39, 57, 7.5, 'cocoa')}
+		{@render mochi(60, 36, 7.5, 'cocoa')}
+		<g class="move" style:--from="0 -22px">{@render mochi(81, 15, 7.5, 'cocoa')}</g>
+	{:else if scene === 'three-1'}
+		<!-- With three cocoa mochi down, the oldest one hops across to the chosen square. -->
+		{@render nine()}
+		{@render mochi(60, 15, 7.5, 'cream')}
+		{@render mochi(81, 57, 7.5, 'cream')}
+		{@render mochi(60, 36, 7.5, 'cocoa')}
+		{@render mochi(39, 57, 7.5, 'cocoa')}
+		<rect x="72" y="27" width="18" height="18" rx="4" class="ring pulse" />
+		<g class="slide" style:--from="-42px -21px">{@render mochi(81, 36, 7.5, 'cocoa')}</g>
+	{:else if scene === 'three-2'}
+		<!-- It is cocoa's turn, so cocoa's oldest mochi is see-through: it is about to move. -->
+		{@render nine()}
+		{@render mochi(60, 36, 7.5, 'cocoa')}
+		{@render mochi(39, 57, 7.5, 'cocoa')}
+		{@render mochi(81, 57, 7.5, 'cream')}
+		{@render mochi(60, 57, 7.5, 'cream')}
+		<g class="fading pulse">{@render mochi(39, 15, 7.5, 'cocoa')}</g>
+		{@render mochi(81, 15, 7.5, 'cream')}
 	{/if}
 </svg>
 
@@ -439,6 +471,11 @@
 
 	.dot {
 		fill: var(--cocoa);
+	}
+
+	/* A piece that is about to move. */
+	.fading {
+		opacity: 0.5;
 	}
 
 	/* Drawn around a line that has been claimed. */

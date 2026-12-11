@@ -4,11 +4,12 @@
 	/** A tiny picture of each game's board for the home screen. */
 	let { id }: { id: GameId } = $props();
 
-	// x = cocoa, o = cream, n = nobody's, . = empty.
+	// x = cocoa, o = cream, n = nobody's, . = empty. A capital is a piece about to move.
 	const pictures: Partial<Record<GameId, { columns: number; cells: string }>> = {
 		reversi: { columns: 4, cells: '.....ox..xxx....' },
 		four: { columns: 4, cells: '......x..xo.xoxo' },
-		majority: { columns: 3, cells: 'xxoonx.ox' }
+		majority: { columns: 3, cells: 'xxoonx.ox' },
+		three: { columns: 3, cells: 'X.o.x.oox' }
 	};
 	const picture = $derived(pictures[id]);
 </script>
@@ -18,7 +19,11 @@
 		{#each picture.cells as cell, i (i)}
 			<span class="cell">
 				{#if cell !== '.'}
-					<i class="stone {cell === 'x' ? 'cocoa' : cell === 'o' ? 'cream' : 'neutral'}"></i>
+					{@const kind = cell.toLowerCase()}
+					<i
+						class="stone {kind === 'x' ? 'cocoa' : kind === 'o' ? 'cream' : 'neutral'}"
+						class:fading={cell !== kind}
+					></i>
 				{/if}
 			</span>
 		{/each}
@@ -89,6 +94,10 @@
 		border-radius: 0.375rem;
 		background: var(--felt);
 		box-shadow: inset 0 -2px 0 var(--felt-shade);
+	}
+
+	.fading {
+		opacity: 0.45;
 	}
 
 	/* Four in a Row is a frame with round holes, not separate tiles. */
